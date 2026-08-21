@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>เปรียบเทียบ กองทุนสงเคราะห์ลูกจ้าง (EWF) VS กองทุนสำรองเลี้ยงชีพ (PVD)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Sarabun', 'Segoe UI', sans-serif;
+    background: #f0f2f5;
+    color: #333;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px 16px 60px;
+  }
+
+  /* ── Header ── */
+  .hero {
+    background: linear-gradient(135deg, #1a237e 0%, #283593 50%, #3949ab 100%);
+    border-radius: 20px;
+    padding: 40px 32px;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(26,35,126,.25);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: -40%; right: -10%;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(255,255,255,.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero h1 {
+    font-size: 1.7rem;
+    font-weight: 700;
+    letter-spacing: .3px;
+    position: relative;
+  }
+  .hero .subtitle {
+    margin-top: 10px;
+    font-size: 1.05rem;
+    opacity: .85;
+    font-weight: 300;
+  }
+  .hero .company-tag {
+    display: inline-block;
+    margin-top: 16px;
+    background: rgba(255,255,255,.15);
+    padding: 6px 20px;
+    border-radius: 50px;
+    font-size: .9rem;
+    backdrop-filter: blur(10px);
+  }
+
+  /* ── Alert Banner ── */
+  .alert-banner {
+    background: linear-gradient(135deg, #fff3e0, #fff8e1);
+    border-left: 5px solid #ff9800;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .alert-banner .icon {
+    font-size: 1.8rem;
+    flex-shrink: 0;
+  }
+  .alert-banner .text {
+    font-size: .98rem;
+    color: #5d4037;
+  }
+  .alert-banner .text strong {
+    color: #e65100;
+  }
+
+  /* ── Section Title ── */
+  .section-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #1a237e;
+    margin: 36px 0 18px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid #e8eaf6;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title .emoji {
+    font-size: 1.4rem;
+  }
+
+  /* ── Comparison Table ── */
+  .table-wrapper {
+    overflow-x: auto;
+    border-radius: 14px;
+    box-shadow: 0 4px 20px rgba(0,0,0,.08);
+    margin-bottom: 8px;
+  }
+  table.comparison {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    min-width: 700px;
+  }
+  table.comparison thead th {
+    padding: 18px 16px;
+    font-weight: 700;
+    font-size: .95rem;
+    color: #fff;
+    text-align: left;
+  }
+  table.comparison thead th:first-child {
+    background: #455a64;
+    width: 22%;
+  }
+  table.comparison thead th:nth-child(2) {
+    background: linear-gradient(135deg, #1565c0, #1976d2);
+    width: 39%;
+  }
+  table.comparison thead th:nth-child(3) {
+    background: linear-gradient(135deg, #e65100, #f57c00);
+    width: 39%;
+  }
+  table.comparison thead th .badge {
+    display: block;
+    font-size: .75rem;
+    font-weight: 400;
+    opacity: .8;
+    margin-top: 3px;
+  }
+  table.comparison tbody td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: .92rem;
+    vertical-align: top;
+  }
+  table.comparison tbody td:first-child {
+    background: #fafafa;
+    font-weight: 600;
+    color: #37474f;
+  }
+  table.comparison tbody td:nth-child(2) {
+    color: #1565c0;
+  }
+  table.comparison tbody td:nth-child(3) {
+    color: #e65100;
+  }
+  table.comparison tbody tr:hover td {
+    background-color: #f5f5f5;
+  }
+  table.comparison tbody tr:hover td:first-child {
+    background-color: #f0f0f0;
+  }
+  .yes { color: #2e7d32; font-weight: 700; }
+  .no  { color: #c62828; font-weight: 700; }
+  .hl  { background: #fffde7; padding: 2px 6px; border-radius: 4px; font-weight: 600; }
+  .rate-box {
+    display: inline-block;
+    background: #f5f5f5;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin: 2px 0;
+    font-size: .88rem;
+    line-height: 1.5;
+  }
+  .rate-box.ewf { background: #e3f2fd; border-left: 3px solid #1976d2; }
+  .rate-box.pvd { background: #fff3e0; border-left: 3px solid #f57c00; }
+
+  /* ── Example Cards ── */
+  .example-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 8px;
+  }
+  .example-card {
+    border-radius: 14px;
+    padding: 24px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .example-card.ewf {
+    background: linear-gradient(135deg, #1565c0, #42a5f5);
+    box-shadow: 0 4px 16px rgba(21,101,192,.25);
+  }
+  .example-card.pvd {
+    background: linear-gradient(135deg, #e65100, #ff9800);
+    box-shadow: 0 4px 16px rgba(230,81,0,.25);
+  }
+  .example-card .card-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    opacity: .95;
+  }
+  .example-card .card-title .small {
+    font-size: .8rem;
+    font-weight: 300;
+    opacity: .8;
+  }
+  .example-card .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,.15);
+    font-size: .93rem;
+  }
+  .example-card .row:last-child {
+    border-bottom: none;
+  }
+  .example-card .row .label { opacity: .9; }
+  .example-card .row .value { font-weight: 700; font-size: 1.05rem; }
+  .example-card .row.total {
+    margin-top: 8px;
+    padding-top: 12px;
+    border-top: 2px solid rgba(255,255,255,.3);
+    border-bottom: none;
+  }
+  .example-card .row.total .value { font-size: 1.3rem; }
+  .example-card .row.highlight .value { color: #fff59d; }
+  .example-card .row .tax-bad { color: #ffcdd2; font-weight: 700; }
+  .example-card .row .tax-good { color: #c5e1a5; font-weight: 700; }
+  .example-card .note {
+    margin-top: 14px;
+    font-size: .8rem;
+    opacity: .75;
+    line-height: 1.4;
+  }
+
+  .salary-note {
+    text-align: center;
+    color: #666;
+    font-size: .85rem;
+    margin-top: 12px;
+    padding: 8px 16px;
+    background: #f5f5f5;
+    border-radius: 8px;
+  }
+
+  /* ── Pros Cards ── */
+  .pros-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .pros-card {
+    border-radius: 14px;
+    padding: 24px;
+    background: #fff;
+    box-shadow: 0 2px 12px rgba(0,0,0,.06);
+  }
+  .pros-card.ewf { border-top: 4px solid #1976d2; }
+  .pros-card.pvd { border-top: 4px solid #f57c00; }
+  .pros-card h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .pros-card.ewf h3 { color: #1565c0; }
+  .pros-card.pvd h3 { color: #e65100; }
+  .pros-card ol {
+    list-style: none;
+    counter-reset: item;
+  }
+  .pros-card ol li {
+    counter-increment: item;
+    padding: 8px 0 8px 32px;
+    position: relative;
+    font-size: .92rem;
+    color: #444;
+  }
+  .pros-card ol li::before {
+    content: counter(item);
+    position: absolute;
+    left: 0; top: 6px;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .78rem;
+    font-weight: 700;
+    color: #fff;
+  }
+  .pros-card.ewf ol li::before { background: #1976d2; }
+  .pros-card.pvd ol li::before { background: #f57c00; }
+  .pros-card ol li strong { font-weight: 700; }
+  .pros-card.ewf ol li strong { color: #1565c0; }
+  .pros-card.pvd ol li strong { color: #e65100; }
+
+  /* ── Summary Table ── */
+  .summary-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,.06);
+  }
+  .summary-table th {
+    background: #1a237e;
+    color: #fff;
+    padding: 14px 16px;
+    text-align: left;
+    font-size: .9rem;
+  }
+  .summary-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: .92rem;
+  }
+  .summary-table td:first-child { width: 55%; color: #37474f; }
+  .summary-table td:nth-child(2) {
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.3rem;
+  }
+  .summary-table .rec-ewf { color: #1565c0; }
+  .summary-table .rec-pvd { color: #e65100; }
+  .summary-table .rec-both { color: #6a1b9a; font-size: .9rem; }
+
+  /* ── Insight Box ── */
+  .insight-box {
+    background: linear-gradient(135deg, #e8eaf6, #e3f2fd);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-top: 16px;
+    border-left: 5px solid #1a237e;
+  }
+  .insight-box p {
+    font-size: .95rem;
+    color: #283593;
+    line-height: 1.7;
+  }
+  .insight-box strong { color: #1a237e; }
+
+  /* ── Notes ── */
+  .notes-box {
+    background: #f5f5f5;
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-top: 28px;
+  }
+  .notes-box h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #555;
+    margin-bottom: 12px;
+  }
+  .notes-box ol {
+    padding-left: 20px;
+  }
+  .notes-box ol li {
+    font-size: .9rem;
+    color: #666;
+    margin-bottom: 6px;
+    line-height: 1.5;
+  }
+  .source-text {
+    text-align: center;
+    color: #999;
+    font-size: .82rem;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid #e0e0e0;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 700px) {
+    .hero h1 { font-size: 1.3rem; }
+    .hero .subtitle { font-size: .9rem; }
+    .example-grid, .pros-grid { grid-template-columns: 1fr; }
+    .section-title { font-size: 1.1rem; }
+    .alert-banner { flex-direction: column; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ═══════════ HEADER ═══════════ -->
+  <div class="hero">
+    <h1>📊 เปรียบเทียบ กองทุนสงเคราะห์ลูกจ้าง (EWF) VS กองทุนสำรองเลี้ยงชีพ (PVD)</h1>
+    <div class="subtitle">เพื่อพนักงานพิจารณาเลือกสมัคร กองทุนสำรองเลี้ยงชีพ หรือ เข้า กองทุนสงเคราะห์ลูกจ้าง ของรัฐบาล</div>
+    <div class="company-tag">บริษัท โปรเกมมิ่ง จำกัด</div>
+  </div>
+
+  <!-- ═══════════ ALERT ═══════════ -->
+  <div class="alert-banner">
+    <div class="icon">⚠️</div>
+    <div class="text">
+      <strong>ข้อสำคัญที่ต้องเข้าใจ:</strong>
+      พนักงานที่เป็นสมาชิก <strong>กองทุนสำรองเลี้ยงชีพ (PVD)</strong> อยู่แล้ว → ได้รับการยกเว้น <strong>ไม่ต้องเข้า กองทุนสงเคราะห์ลูกจ้าง (EWF)</strong>
+      <br><br>
+      ดังนั้น พนักงานที่ยังไม่ได้สมัคร PVD ต้องเลือกว่าจะ <strong>สมัคร PVD ของบริษัท (สมัครใจ)</strong> หรือจะ <strong>ถูกบังคับเข้า EWF ของรัฐบาล</strong> โดยอัตโนมัติ (เริ่ม 1 ต.ค. 2569)
+    </div>
+  </div>
+
+  <!-- ═══════════ TABLE ═══════════ -->
+  <h2 class="section-title"><span class="emoji">📋</span> ตารางเปรียบเทียบสองกองทุน</h2>
+
+  <div class="table-wrapper">
+    <table class="comparison">
+      <thead>
+        <tr>
+          <th>หัวข้อเปรียบเทียบ</th>
+          <th>🏛️ กองทุนสงเคราะห์ลูกจ้าง<span class="badge">(EWF) รัฐบาล</span></th>
+          <th>🏦 กองทุนสำรองเลี้ยงชีพ<span class="badge">(PVD) ของบริษัท</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>สถานะ</td>
+          <td>กฎหมายบังคับ<br>(นายจ้าง 10 คนขึ้นไป)</td>
+          <td>สมัครใจ<br>(นายจ้าง + ลูกจ้างตกลงกัน)</td>
+        </tr>
+        <tr>
+          <td>วันเริ่มบังคับ</td>
+          <td>1 ตุลาคม 2569</td>
+          <td>บริษัทมีอยู่แล้ว</td>
+        </tr>
+        <tr>
+          <td>ผู้จัดการกองทุน</td>
+          <td>กรมสวัสดิการและคุ้มครองแรงงาน</td>
+          <td>บจ. หลักทรัพย์จัดการกองทุน กสิกรไทย</td>
+        </tr>
+        <tr>
+          <td>ชื่อกองทุน</td>
+          <td>กองทุนสงเคราะห์ลูกจ้าง</td>
+          <td>K Master Pool Fund (PF0103)</td>
+        </tr>
+        <tr>
+          <td>อัตราเงินสะสม<br>(ลูกจ้างจ่าย)</td>
+          <td>
+            <div class="rate-box ewf">
+              <strong>0.25%</strong> ของค่าจ้าง<br>
+              <span style="font-size:.8rem">(ปี 2569 - 2574)</span><br>
+              → <strong>0.50%</strong> (ตั้งแต่ 1 ต.ค. 2574)
+            </div>
+          </td>
+          <td>
+            <div class="rate-box pvd">
+              อายุงาน <strong>&lt; 3 ปี</strong>: เลือก <strong>2% หรือ 3%</strong><br>
+              อายุงาน <strong>≥ 3 ปี</strong>: เลือก <strong>3%, 4% หรือ 5%</strong>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td>อัตราเงินสมทบ<br>(นายจ้างจ่าย)</td>
+          <td>
+            <div class="rate-box ewf">
+              <strong>0.25%</strong> ของค่าจ้าง<br>
+              <span style="font-size:.8rem">(ปี 2569 - 2574)</span><br>
+              → <strong>0.50%</strong> (ตั้งแต่ 1 ต.ค. 2574)
+            </div>
+          </td>
+          <td>
+            <div class="rate-box pvd">
+              <strong>จ่ายในอัตราเดียวกับเงินสะสม</strong><br>
+              <span style="font-size:.8rem">(สะสม 3% → สมทบ 3%)</span>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td>ฐานคำนวณ</td>
+          <td>ค่าจ้างพื้นฐาน, ค่าตำแหน่ง, ค่าครองชีพ, OT, ค่าคอมมิชชั่น<br><span style="font-size:.8rem">(ไม่รวมโบนัส, ค่าเช่าบ้าน, สวัสดิการ)</span></td>
+          <td>เงินเดือนปกติ</td>
+        </tr>
+        <tr>
+          <td>สิทธิประโยชน์ทางภาษี 🔥</td>
+          <td><span class="no">❌ ไม่มี</span> สิทธิลดหย่อนภาษี</td>
+          <td><span class="yes">✅ หักลดหย่อน</span> ได้สูงสุด <span class="hl">10,000 บาท</span> + ยกเว้นส่วนที่เกินไม่เกิน <span class="hl">490,000 บาท</span> (รวม <strong>500,000 บาท/ปี</strong>)</td>
+        </tr>
+        <tr>
+          <td>ภาษีผลประโยชน์<br>จากการลงทุน</td>
+          <td>ไม่ระบุชัด<br><span style="font-size:.8rem">(เป็นกองทุนสงเคราะห์ ไม่ใช่กองทุนลงทุน)</span></td>
+          <td><span class="yes">✅ ยกเว้นภาษี</span> ขณะอยู่ในกองทุน</td>
+        </tr>
+        <tr>
+          <td>การเลือกแผนลงทุน</td>
+          <td><span class="no">❌ ไม่มี</span> (รัฐบาลบริหาร)</td>
+          <td><span class="yes">✅ เลือกได้</span> หลายแผน ตามความเสี่ยงที่รับได้</td>
+        </tr>
+        <tr>
+          <td>ผลตอบแทนที่คาดหวัง</td>
+          <td>ต่ำ (เน้นเก็บรักษาเงิน)</td>
+          <td>ขึ้นกับแผนที่เลือก<br><span style="font-size:.8rem">(ตราสารหนี้ / ผสม / หุ้น)</span></td>
+        </tr>
+        <tr>
+          <td>การได้รับเงิน<br>เมื่อออกจากงาน</td>
+          <td><span class="yes">✅ ได้คืนเต็มจำนวน</span><br>ไม่มีเงื่อนไข<br><span style="font-size:.8rem">(สะสม + สมทบ + ดอกผล)</span></td>
+          <td>ได้เงินตามเงื่อนไข<br><span style="font-size:.8rem">(ดูรายละเอียดด้านล่าง)</span></td>
+        </tr>
+        <tr>
+          <td>กรณีลาออก /<br>ถูกเลิกจ้าง</td>
+          <td>ได้คืนเต็มจำนวนทันที<br><span style="font-size:.8rem">(สะสม + สมทบ + ดอกผล 100%)</span></td>
+          <td>
+            <strong>เงินสะสม (ส่วนลูกจ้าง):</strong> ได้คืน 100% เสมอ<br>
+            <strong>เงินสมทบ (ส่วนนายจ้าง):</strong> ได้รับตามอายุงาน ↓
+            <table style="width:100%; margin-top:8px; border-collapse:collapse; font-size:.85rem;">
+              <tr style="background:#fff3e0;">
+                <td style="padding:6px 8px; border:1px solid #ffe0b2; text-align:center; font-weight:600;">อายุงาน</td>
+                <td style="padding:6px 8px; border:1px solid #ffe0b2; text-align:center; font-weight:600;">ได้รับเงินสมทบ</td>
+              </tr>
+              <tr>
+                <td style="padding:6px 8px; border:1px solid #ffe0b2; text-align:center;">น้อยกว่า 1 ปี</td>
+                <td style="padding:6px 8px; border:1px solid #ffe0b2; text-align:center; color:#c62828; font-weight:700;">0%</td>
+              </tr>
+              <tr>
+                <td style="padding:6px 8px; border:1px solid #ffe0b2; text-align:center;">1 ปี – ไม่ถึง 3 ปี</td>
+                <td style="padding:6px 8px; border:1px solid #ffe0b2; text-align:center; color:#e65100; font-weight:700;">10%</td>
+              </tr>
+              <tr>
+                <td style="padding:6px 8px; border:1px solid #ffe0b2; text-align:center;">3 ปี – ไม่ถึง 5 ปี</td>
+                <td style="padding:6px 8px; border:1px solid #ffe0b2; text-align:center; color:#e65100; font-weight:700;">50%</td>
+              </tr>
+              <tr>
+                <td style="padding:6px 8px; border:1px solid #ffe0b2; text-align:center;">5 ปีขึ้นไป</td>
+                <td style="padding:6px 8px; border:1px solid #ffe0b2; text-align:center; color:#2e7d32; font-weight:700;">100%</td>
+              </tr>
+            </table>
+            <div style="font-size:.8rem; margin-top:6px; color:#666;">
+              ※ ส่วนที่ได้รับต้องนำไปคำนวณภาษี (ทำงาน ≥ 5 ปี: หักลดหย่อน 7,000 × ปี + คชจ. อีก 50%)
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td>กรณีเกษียณ<br>(อายุ 55+ ทำงาน ≥ 5 ปี)</td>
+          <td>ได้คืนเต็มจำนวน</td>
+          <td><span class="yes">✅ ยกเว้นภาษีทั้งหมด</span></td>
+        </tr>
+        <tr>
+          <td>กรณีเสียชีวิต /<br>ทุพพลภาพ</td>
+          <td>ได้คืนเต็มจำนวน<br><span style="font-size:.8rem">(ให้ผู้รับผลประโยชน์ที่ระบุ)</span></td>
+          <td><span class="yes">✅ ยกเว้นภาษีทั้งหมด</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ═══════════ EXAMPLE ═══════════ -->
+  <h2 class="section-title"><span class="emoji">💰</span> ตัวอย่างเปรียบเทียบ (เงินเดือน 30,000 บาท)</h2>
+
+  <div class="example-grid">
+    <!-- EWF Card -->
+    <div class="example-card ewf">
+      <div class="card-title">🏛️ EWF (รัฐบาล) <span class="small">— อัตรา 0.25%</span></div>
+      <div class="row">
+        <span class="label">เงินสะสม (หักจากเงินเดือน)</span>
+        <span class="value">75 บาท/เดือน</span>
+      </div>
+      <div class="row">
+        <span class="label">เงินสมทบ (นายจ้างจ่าย)</span>
+        <span class="value">75 บาท/เดือน</span>
+      </div>
+      <div class="row total">
+        <span class="label">รวมเข้ากองทุน/เดือน</span>
+        <span class="value">150 บาท</span>
+      </div>
+      <div class="row">
+        <span class="label">รวม 1 ปี</span>
+        <span class="value">1,800 บาท</span>
+      </div>
+      <div class="row highlight">
+        <span class="label">ประหยัดภาษี/ปี</span>
+        <span class="tax-bad">❌ 0 บาท</span>
+      </div>
+      <div class="row total">
+        <span class="label">รวม 10 ปี <span style="font-size:.75rem">(ไม่นับผลประโยชน์)</span></span>
+        <span class="value">18,000 บาท</span>
+      </div>
+    </div>
+
+    <!-- PVD Card -->
+    <div class="example-card pvd">
+      <div class="card-title">🏦 PVD (กสิกร) <span class="small">— สะสม 3%</span></div>
+      <div class="row">
+        <span class="label">เงินสะสม (หักจากเงินเดือน)</span>
+        <span class="value">900 บาท/เดือน</span>
+      </div>
+      <div class="row">
+        <span class="label">เงินสมทบ (นายจ้างจ่าย)</span>
+        <span class="value">900 บาท/เดือน</span>
+      </div>
+      <div class="row total">
+        <span class="label">รวมเข้ากองทุน/เดือน</span>
+        <span class="value">1,800 บาท</span>
+      </div>
+      <div class="row">
+        <span class="label">รวม 1 ปี</span>
+        <span class="value">21,600 บาท</span>
+      </div>
+      <div class="row highlight">
+        <span class="label">ประหยัดภาษี/ปี</span>
+        <span class="tax-good">✅ ~540-1,800+ บาท</span>
+      </div>
+      <div class="row total">
+        <span class="label">รวม 10 ปี <span style="font-size:.75rem">(ไม่นับผลประโยชน์)</span></span>
+        <span class="value">216,000 บาท</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="salary-note">
+    📌 ในช่วงปีที่ 3 เป็นต้นไป พนักงานสามารถปรับเงินสะสม PVD เป็น <strong>5%</strong> ได้ ซึ่งจะทำให้เงินสมทบและเงินออมรวมเพิ่มเป็น <strong>3,000 บาท/เดือน</strong> (36,000 บาท/ปี)
+  </div>
+
+  <!-- ═══════════ VESTING EXAMPLE ═══════════ -->
+  <h2 class="section-title"><span class="emoji">🚪</span> ถ้าลาออก จะได้รับเงินสมทบ (ส่วนนายจ้าง) เท่าไหร่?</h2>
+
+  <div style="background:#fff; border-radius:14px; padding:24px; box-shadow:0 2px 12px rgba(0,0,0,.06); margin-bottom:16px;">
+    <p style="font-size:.95rem; color:#555; margin-bottom:16px;">
+      สมมติเงินเดือน 30,000 บาท สะสม PVD 3% (นายจ้างสมทบ 3%) — เงินสมทบสะสมไปแล้วตามจำนวนปีที่ทำงาน
+    </p>
+
+    <table style="width:100%; border-collapse:collapse; font-size:.92rem;">
+      <thead>
+        <tr style="background:#f5f5f5;">
+          <th style="padding:12px 10px; border:1px solid #e0e0e0; text-align:center; width:18%;">อายุงาน</th>
+          <th style="padding:12px 10px; border:1px solid #e0e0e0; text-align:center; width:22%;">เงินสมทบ<br>ที่สะสมไว้</th>
+          <th style="padding:12px 10px; border:1px solid #e0e0e0; text-align:center; width:20%;">ได้รับคืน<br>(% ตามอายุงาน)</th>
+          <th style="padding:12px 10px; border:1px solid #e0e0e0; text-align:center; width:20%;">เงินสมทบ<br>ที่ได้รับจริง</th>
+          <th style="padding:12px 10px; border:1px solid #e0e0e0; text-align:center; width:20%;">เทียบกับ EWF<br>(ได้ 100% ทุกกรณี)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:12px 10px; border:1px solid #e0e0e0; text-align:center; font-weight:600;">น้อยกว่า 1 ปี</td>
+          <td style="padding:12px 10px; border:1px solid #e0e0e0; text-align:center;">10,800 บาท</td>
+          <td style="padding:12px 10px; border:1px solid #e0e0e0; text-align:center; color:#c62828; font-weight:700;">0%</td>
+          <td style="padding:12px 10px; border:1px solid #e0e0e0; text-align:center; color:#c62828; font-weight:700;">0 บาท</td>
+          <td style="padding:12px 10px; border:1px solid #e0e0e0; text-align:center; color:#1565c0;">EWF ได้คืน 100%</td>
+        </tr>
+        <tr>
+          <td style="padding:12px 10px; border:1px solid #e0e0e0; text-align:center; font-weight:600;">1 ปี – ไม่ถึง 3 ปี</td>
+          <td style="padding:12px 10px; border:1px solid #e0e0e0; text-align:center;">32,400 บาท</td>
+          <td style="padding:12px 10px; border:1px solid #e0e0e0; text-align:center; color:#e65100; font-weight:700;">10%</td>
+          <td style="padding:12px 10px; border:1px solid #e0e0e0; text-align:center; color:#e65100; font-weight:700;">3,240 บาท</td>
+          <td style="padding:12px 10px; border:1px solid #e0e0e0; text-align:center; color:#1565c0;">EWF ได้คืน 100%</td>
+        </tr>
+        <tr>
+          <td style="padding:12px 10px; border:1px solid #e0e0e0; text-align:center; font-weight:600;">3 ปี – ไม่ถึง 5 ปี</td>
+          <td style="padding:12px 10px; border:1px solid #e0e0e0; text-align:center;">54,000 บาท</td>
+          <td style="padding:12px 10px; border:1px solid #e0e0e0; text-align:center; color:#e65100; font-weight:700;">50%</td>
+          <td style="padding:12px 10px; border:1px solid #e0e0e0; text-align:center; color:#e65100; font-weight:700;">27,000 บาท</td>
+          <td style="padding:12px 10px; border:1px solid #e0e0e0; text-align:center; color:#1565c0;">EWF ได้คืน 100%</td>
+        </tr>
+        <tr style="background:#e8f5e9;">
+          <td style="padding:12px 10px; border:1px solid #c8e6c9; text-align:center; font-weight:700;">5 ปีขึ้นไป</td>
+          <td style="padding:12px 10px; border:1px solid #c8e6c9; text-align:center;">108,000 บาท</td>
+          <td style="padding:12px 10px; border:1px solid #c8e6c9; text-align:center; color:#2e7d32; font-weight:700;">100%</td>
+          <td style="padding:12px 10px; border:1px solid #c8e6c9; text-align:center; color:#2e7d32; font-weight:700;">108,000 บาท</td>
+          <td style="padding:12px 10px; border:1px solid #c8e6c9; text-align:center;">ได้คืนเท่ากัน ✅</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div style="margin-top:14px; padding:14px 16px; background:#fff3e0; border-radius:10px; font-size:.88rem; color:#5d4037;">
+      💡 <strong>สรุป:</strong> ในช่วงปีแรก ๆ ของ PVD ถ้าลาออก จะได้คืนแค่ <strong>เงินสะสม (ส่วนตัว) 100%</strong> แต่ <strong>เงินสมทบ (ส่วนนายจ้าง) ได้น้อยมากหรือไม่ได้เลย</strong> ส่วน EWF ได้คืน 100% ทั้งสะสมและสมทบทุกกรณี<br>
+      <strong>แต่!</strong> ถ้าอยู่ครบ 5 ปี PVD จะได้เงินสมทบ 100% และยอดเงินสมทบของ PVD สูงกว่า EWF มาก (108,000 vs 18,000 บาท ใน 10 ปี)
+    </div>
+  </div>
+
+  <!-- ═══════════ PROS ═══════════ -->
+  <h2 class="section-title"><span class="emoji">✅</span> ข้อดีของแต่ละกองทุน</h2>
+
+  <div class="pros-grid">
+    <div class="pros-card ewf">
+      <h3>🏛️ ข้อดีของ EWF (รัฐบาล)</h3>
+      <ol>
+        <li><strong>ไม่ต้องเสียเงินเดือนไปเยอะ</strong> — หักแค่ 0.25% (75 บาท จากเงินเดือน 30,000)</li>
+        <li><strong>ได้เงินคืนเต็มจำนวนทุกกรณี</strong> — ลาออก ถูกเลิกจ้าง เกษียณ หรือเสียชีวิต ได้คืนทั้งสะสม + สมทบ + ดอกผล ไม่มีเงื่อนไข</li>
+        <li><strong>บังคับโดยกฎหมาย</strong> — นายจ้างต้องสมทบให้ หนีไม่ได้</li>
+      </ol>
+    </div>
+
+    <div class="pros-card pvd">
+      <h3>🏦 ข้อดีของ PVD (กสิกร)</h3>
+      <ol>
+        <li><strong>สิทธิประโยชน์ทางภาษีสูงมาก</strong> — ลดหย่อนได้สูงสุด 500,000 บาท/ปี</li>
+        <li><strong>เงินสมทบนายจ้างสูงกว่ามาก</strong> — นายจ้างสมทบเท่ากับเงินสะสม (2%-5%) เทียบกับ 0.25% ของ EWF</li>
+        <li><strong>เลือกแผนลงทุนได้</strong> — ปรับตามความเสี่ยงที่รับได้ มีโอกาสได้ผลตอบแทนสูงกว่า</li>
+        <li><strong>บริหารโดยมืออาชีพ</strong> — บริษัทจัดการกองทุน กสิกรไทย ผู้นำตลาดอันดับ 2 ของไทย</li>
+        <li><strong>เงินออมที่ใหญ่กว่า</strong> — สะสม + สมทบ รวมกันมากกว่าหลายเท่า</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- ═══════════ SUMMARY ═══════════ -->
+  <h2 class="section-title"><span class="emoji">🎯</span> สรุปคำแนะนำ</h2>
+
+  <table class="summary-table">
+    <thead>
+      <tr>
+        <th>สถานการณ์ของพนักงาน</th>
+        <th>แนะนำ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>อยากออมเงินระยะยาว + ประหยัดภาษี</td>
+        <td class="rec-pvd">🏦 PVD</td>
+      </tr>
+      <tr>
+        <td>ไม่อยากถูกหักเงินเดือนเยอะ + ไม่สนใจภาษี</td>
+        <td class="rec-ewf">🏛️ EWF</td>
+      </tr>
+      <tr>
+        <td>อยู่กับบริษัทระยะยาว</td>
+        <td class="rec-pvd">🏦 PVD</td>
+      </tr>
+      <tr>
+        <td>วางแผนจะลาออกเร็วๆ นี้</td>
+        <td class="rec-ewf">🏛️ EWF</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="insight-box">
+    <p>💡 <strong>ข้อสังเกต:</strong> PVD ให้ผลประโยชน์ทั้งเงินสมทบที่สูงกว่า สิทธิภาษี และโอกาสผลตอบแทนจากการลงทุน ในขณะที่ EWF เน้นเป็น "เซฟตี้เน็ต" ขั้นพื้นฐาน หักน้อยมาก แต่เงินออมก็น้อยมากเช่นกัน</p>
+  </div>
+
+  <!-- ═══════════ NOTES ═══════════ -->
+  <div class="notes-box">
+    <h3>📌 หมายเหตุสำคัญ</h3>
+    <ol>
+      <li><strong>พนักงานที่เป็นสมาชิก PVD อยู่แล้ว</strong> → ไม่ต้องเข้า EWF โดยอัตโนมัติ (ได้รับยกเว้น)</li>
+      <li><strong>พนักงานที่ยังไม่ได้สมัคร PVD</strong> → ต้องเข้า EWF โดยบังคับ (เริ่ม 1 ต.ค. 2569)</li>
+      <li><strong>บริษัทต้องตรวจสอบรายชื่อพนักงานเป็นรายบุคคล</strong> — เปรียบเทียบรายชื่อพนักงานทั้งหมดกับสมาชิก PVD จริง เพราะพนักงานที่ไม่ได้เป็นสมาชิก PVD ต้องเข้า EWF</li>
+      <li>อัตรา EWF จะเพิ่มจาก 0.25% เป็น 0.50% ในวันที่ 1 ต.ค. 2574</li>
+    </ol>
+  </div>
+
+  <div class="source-text">
+    แหล่งข้อมูล: กรมสวัสดิการและคุ้มครองแรงงาน, กฎกระทรวงกำหนดอัตราเงินสะสมและเงินสมทบฯ พ.ศ. 2568, เอกสารกองทุนสำรองเลี้ยงชีพ K Master Pool Fund ของบริษัท โปรเกมมิ่ง จำกัด
+  </div>
+
+</div>
+
+</body>
+</html>
